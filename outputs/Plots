@@ -1,0 +1,29 @@
+# Plots (saved under outputs/)
+import os
+os.makedirs("outputs", exist_ok=True)
+
+# CPI line
+plt.figure()
+plt.plot([2023, 2024, 2025, 2026], [float(x) for x in cpi_series], marker='o')
+plt.title("CPI All Food: Annual % Change (2023–2026)")
+plt.xlabel("Year")
+plt.ylabel("Percent change")
+plt.savefig("outputs/cpi_all_food_2023_2026.png", bbox_inches="tight")
+plt.close()
+
+# PPI line
+plt.figure()
+plt.plot([2023, 2024, 2025, 2026], [float(x) for x in ppi_series], marker='o')
+plt.title("PPI (Avg of farm/wholesale food items): Annual % Change (2023–2026)")
+plt.xlabel("Year")
+plt.ylabel("Percent change")
+plt.savefig("outputs/ppi_food_avg_2023_2026.png", bbox_inches="tight")
+plt.close()
+
+# Bar of averages
+plt.figure()
+plt.bar(["CPI (All Food)", "PPI (Food avg)"], [cpi_avg, ppi_avg])
+plt.title("Average Annual % Change (2023–2026)")
+plt.ylabel("Percent change")
+plt.savefig("outputs/avg_comparison_cpi_vs_ppi_2023_2026.png", bbox_inches="tight")
+plt.close()
